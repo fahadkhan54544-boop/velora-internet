@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://internet.velorawebstores.com/sitemap.xml
