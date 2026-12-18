@@ -1,0 +1,64 @@
+/* Phone preview fix: full pictures, side padding, no overlap or overflow.
+   Desktop styles are untouched; everything below is 760px and narrower. */
+@media (max-width:760px){
+  html,body{max-width:100%;overflow-x:clip}
+  *,*::before,*::after{box-sizing:border-box}
+  .wrap{width:100%;max-width:100%;padding-inline:18px;margin-inline:auto}
+  img,video{max-width:100%}
+  p,li,a,button,span{overflow-wrap:break-word}
+  .preview{padding-inline:14px;line-height:1.5}
+  nav{gap:10px;padding:12px 0}
+  .logo{font-size:21px;white-space:nowrap}
+  nav .btn{padding:10px 14px;white-space:nowrap}
+  .hero{padding:44px 0 42px}
+  .heroGrid{gap:30px}
+  .heroGrid>*,.split>*,.grid>*{min-width:0}
+  h1{font-size:clamp(34px,10.5vw,44px);line-height:1.12}
+  .lead{font-size:16.5px}
+  .cta{flex-direction:column;align-items:stretch}
+  .cta .btn{width:100%}
+  .btn{max-width:100%;white-space:normal;text-align:center}
+  .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .stat{padding:12px 8px}
+  .stat b{font-size:18px}
+  .stat p{font-size:12px;line-height:1.4}
+  /* Hero orb and chips: stack in flow so nothing overlaps or leaves the screen */
+  .stage{display:flex;flex-direction:column;align-items:center;gap:12px;min-height:0;padding:6px 0 2px}
+  .orb{width:min(240px,72vw);height:min(240px,72vw);flex:none}
+  .ring{inset:-16px}
+  .ring2{inset:-34px}
+  .chip{position:static;animation:none;width:100%;max-width:340px;padding:12px 16px}
+  .marquee{max-width:100%}
+  .marquee div{font-size:13px}
+  section{padding:52px 0}
+  h2{font-size:clamp(28px,8vw,34px);line-height:1.15}
+  .sub{font-size:16px}
+  /* One readable card per row; the Popular tag sits in flow, not over the title */
+  .plans,.features,.support{grid-template-columns:minmax(0,1fr);gap:16px}
+  .card{padding:22px;max-width:100%}
+  .tag{position:static;display:inline-block;margin-bottom:12px}
+  .price{font-size:44px;flex-wrap:wrap}
+  .card .btn{width:100%}
+  .split{gap:24px}
+  /* Full picture: natural height, contain, never side-cropped */
+  .photo{width:100%;height:auto;min-height:0;aspect-ratio:auto;object-fit:contain;background:#0b1124}
+  .panel{padding:20px;max-width:100%}
+  .areas span{max-width:100%}
+  /* Forms: one field per row, 16px text so phones do not zoom, buttons inside */
+  .row{grid-template-columns:minmax(0,1fr);gap:0}
+  input,select,textarea{width:100%;max-width:100%;min-width:0;font-size:16px}
+  form .btn,.panel .btn{width:100%}
+  .gauge{width:min(240px,78vw);height:min(240px,78vw)}
+  .gauge b{font-size:46px}
+  .faq details{padding:18px}
+  .faq summary{font-size:16px;line-height:1.45}
+  .big{overflow-wrap:anywhere}
+  .ctaBand{padding:28px 20px;gap:18px}
+  .ctaBand .btn{width:100%}
+  .foot{flex-direction:column;gap:12px}
+}
+@media (max-width:380px){
+  .wrap{padding-inline:15px}
+  .stats{grid-template-columns:minmax(0,1fr)}
+  nav .btn{padding:9px 11px;font-size:14px}
+}
